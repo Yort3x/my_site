@@ -2,12 +2,15 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000080">
+    <meta name="description" content="Ретро-дайджест полезных ссылок в стиле 90-х">
     <title>RETRO_DIGEST.EXE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <style>
+        /* ===== СБРОС И ПЕРЕМЕННЫЕ ===== */
         :root {
             --retro-bg: #c0c0c0;
             --retro-dark: #808080;
@@ -15,25 +18,40 @@
             --retro-text: #000000;
             --retro-accent: #000080;
             --retro-panel: #dfdfdf;
+            --retro-danger: #8b0000;
+            --font-size-base: 20px;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
-            font-family: 'VT323', monospace;
+            font-family: 'VT323', 'Courier New', monospace;
             background-color: var(--retro-bg);
             color: var(--retro-text);
-            font-size: 20px;
+            font-size: var(--font-size-base);
             line-height: 1.2;
             background-image:
                 linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
                 linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
             background-size: 100% 4px, 6px 100%;
             min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         a {
@@ -45,6 +63,16 @@
             text-decoration: underline;
         }
 
+        button {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ===== РЕТРО-ОКНА ===== */
         .retro-window {
             background-color: var(--retro-panel);
             border-top: 2px solid var(--retro-light);
@@ -64,18 +92,14 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            gap: 8px;
         }
 
         .retro-window-content {
             padding: 10px;
         }
 
-        .nav-bar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
+        /* ===== КНОПКИ ===== */
         .retro-btn {
             background-color: var(--retro-panel);
             border-top: 2px solid var(--retro-light);
@@ -83,15 +107,19 @@
             border-right: 2px solid var(--retro-dark);
             border-bottom: 2px solid var(--retro-dark);
             padding: 8px 16px;
-            font-family: 'VT323', monospace;
+            font-family: 'VT323', 'Courier New', monospace;
             font-size: 20px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             color: black;
             transition: all 0.1s;
             text-decoration: none;
+            min-height: 44px; /* WCAG: минимальный размер тач-цели */
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .retro-btn:hover {
@@ -111,15 +139,19 @@
             background-color: #a0a0a0;
         }
 
+        .retro-btn:focus-visible {
+            outline: 2px dashed var(--retro-accent);
+            outline-offset: 2px;
+        }
+
         .secret-btn {
-            color: #8b0000;
-            border-color: #8b0000;
+            color: var(--retro-danger);
+            border-color: var(--retro-danger);
         }
 
         .refresh-btn {
             margin-bottom: 20px;
             width: 100%;
-            justify-content: center;
         }
 
         .refresh-btn:disabled {
@@ -127,16 +159,49 @@
             opacity: 0.7;
         }
 
+        /* ===== КОНТЕЙНЕР ===== */
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
+            padding-left: max(20px, env(safe-area-inset-left));
+            padding-right: max(20px, env(safe-area-inset-right));
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
         }
 
+        /* ===== НАВИГАЦИЯ ===== */
+        .nav-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Бургер-кнопка (скрыта на десктопе) */
+        .burger-btn {
+            display: none;
+            font-size: 26px;
+            padding: 4px 12px;
+            min-height: 44px;
+            min-width: 44px;
+            margin-left: auto;
+        }
+
+        /* ===== СКРОЛЛ ===== */
         .scroll-container {
             max-height: 400px;
             overflow-y: auto;
+            overflow-x: hidden;
             padding-right: 10px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--retro-dark) var(--retro-panel);
         }
 
         .scroll-container::-webkit-scrollbar {
@@ -156,6 +221,7 @@
             border-bottom: 2px solid var(--retro-dark);
         }
 
+        /* ===== СЕТКА ССЫЛОК ===== */
         .link-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -169,11 +235,15 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
 
         .link-card a {
             font-size: 24px;
             margin-bottom: 8px;
+            word-break: break-word;
         }
 
         .link-desc {
@@ -181,19 +251,21 @@
             color: #333;
         }
 
+        /* ===== ИНФО-БЛОК ===== */
         .info-box {
             margin-top: 20px;
             border: 1px dashed #000;
             padding: 10px;
         }
 
+        /* ===== ФУТЕР ===== */
         .footer {
             text-align: center;
             margin-top: 20px;
             font-size: 16px;
         }
 
-        /* Скрываем страницы по умолчанию */
+        /* ===== СТРАНИЦЫ ===== */
         .page {
             display: none;
         }
@@ -202,30 +274,128 @@
             display: block;
         }
 
+        /* ===== АДАПТИВНОСТЬ ===== */
+
+        /* Планшеты */
+        @media (max-width: 900px) {
+            .container {
+                max-width: 100%;
+                padding: 15px;
+            }
+            .link-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        /* Мобильные */
         @media (max-width: 600px) {
             body {
                 font-size: 18px;
+                background-size: 100% 3px, 4px 100%;
             }
 
             .container {
                 padding: 10px;
+                padding-left: max(10px, env(safe-area-inset-left));
+                padding-right: max(10px, env(safe-area-inset-right));
             }
 
-            .nav-bar {
-                flex-direction: column;
-            }
-
-            .retro-btn {
-                width: 100%;
+            /* Бургер-меню на мобильных */
+            .burger-btn {
+                display: inline-flex;
+                align-items: center;
                 justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 10px;
+                gap: 8px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links .retro-btn {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .link-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
 
             .link-card a {
                 font-size: 20px;
             }
 
+            .link-desc {
+                font-size: 14px;
+            }
+
             .scroll-container {
                 max-height: 60vh;
+                max-height: 60dvh;
+                padding-right: 4px;
+            }
+
+            .retro-window-header {
+                font-size: 16px;
+            }
+
+            .retro-btn {
+                font-size: 18px;
+            }
+
+            .refresh-btn {
+                font-size: 18px;
+            }
+        }
+
+        /* Очень маленькие экраны */
+        @media (max-width: 360px) {
+            body {
+                font-size: 16px;
+            }
+            .link-card a {
+                font-size: 18px;
+            }
+            .retro-window-header {
+                font-size: 14px;
+            }
+        }
+
+        /* Ландшафт на мобильных */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .scroll-container {
+                max-height: 50vh;
+                max-height: 50dvh;
+            }
+        }
+
+        /* Для устройств с наведением (мышь) */
+        @media (hover: hover) {
+            .retro-btn:hover {
+                background-color: #e8e8e8;
+            }
+        }
+
+        /* Для тач-устройств */
+        @media (hover: none) {
+            .retro-btn:hover {
+                background-color: var(--retro-panel);
+            }
+        }
+
+        /* Уважение к настройкам пользователя */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -238,14 +408,23 @@
                 <span>📁 RETRO_DIGEST.EXE</span>
                 <span>[X]</span>
             </div>
-            <div class="retro-window-content nav-bar">
-                <button class="retro-btn active" id="btn-home" onclick="showPage('home')">🏠 Главная</button>
-                <button class="retro-btn" id="btn-about" onclick="showPage('about')">ℹ️ О проекте</button>
-                <a href="https://rutube.ru/video/49c3cc1e8cccdb1a0a471d29e5e6a7c2/"
-                   target="_blank" rel="noreferrer"
-                   class="retro-btn secret-btn" title="Секретный файл">
-                   ⚠️ SECRET.EXE
-                </a>
+            <div class="retro-window-content">
+                <div class="nav-bar">
+                    <button class="retro-btn burger-btn" id="burger-btn"
+                            aria-label="Открыть меню" aria-expanded="false"
+                            aria-controls="nav-links" onclick="toggleMenu()">
+                        ☰
+                    </button>
+                    <div class="nav-links" id="nav-links">
+                        <button class="retro-btn active" id="btn-home" onclick="showPage('home')">🏠 Главная</button>
+                        <button class="retro-btn" id="btn-about" onclick="showPage('about')">ℹ️ О проекте</button>
+                        <a href="https://rutube.ru/video/49c3cc1e8cccdb1a0a471d29e5e6a7c2/"
+                           target="_blank" rel="noopener noreferrer"
+                           class="retro-btn secret-btn" title="Секретный файл">
+                           ⚠️ SECRET.EXE
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -258,9 +437,7 @@
                 </div>
                 <div class="retro-window-content">
                     <p style="margin-bottom: 15px;">Добро пожаловать в ретро-дайджест! Нажмите кнопку, чтобы обновить список.</p>
-
                     <button class="retro-btn refresh-btn" id="refresh-btn">🔄 Обновить список</button>
-
                     <div class="scroll-container">
                         <div class="link-grid" id="link-grid"></div>
                     </div>
@@ -286,7 +463,6 @@
                         <li>Интерактивные элементы (кнопки с эффектом нажатия).</li>
                     </ul>
                     <p>Технологии: <strong>HTML5, CSS3, JavaScript (Vanilla).</strong></p>
-
                     <div class="info-box">
                         <p>💡 <strong>Совет:</strong> Попробуйте уменьшить окно браузера, чтобы увидеть, как сетка перестраивается под мобильные устройства.</p>
                     </div>
@@ -300,7 +476,7 @@
 
     <script>
         // ===== СПИСОК ССЫЛОК =====
-        const initialLinks = [
+        var initialLinks = [
             { id: 1, title: 'Web Design Museum', desc: 'Архив старых сайтов', url: 'https://www.webdesignmuseum.org/' },
             { id: 2, title: 'CSS Zen Garden', desc: 'Вдохновение верстки', url: 'http://www.csszengarden.com/' },
             { id: 3, title: 'Hacker News', desc: 'Новости IT', url: 'https://news.ycombinator.com/' },
@@ -318,10 +494,37 @@
             { id: 15, title: 'Vite', desc: 'Быстрый сборщик', url: 'https://vitejs.dev/' },
             { id: 16, title: 'React', desc: 'Библиотека UI', url: 'https://react.dev/' },
             { id: 17, title: 'Neocities', desc: 'Ретро-хостинг', url: 'https://neocities.org/' },
-            { id: 18, title: 'CSS-Tricks', desc: 'Статьи по CSS', url: 'https://css-tricks.com/' },
+            { id: 18, title: 'CSS-Tricks', desc: 'Статьи по CSS', url: 'https://css-tricks.com/' }
         ];
 
-        let links = [...initialLinks];
+        var links = initialLinks.slice();
+
+        // ===== БУРГЕР-МЕНЮ =====
+        function toggleMenu() {
+            var navLinks = document.getElementById('nav-links');
+            var burgerBtn = document.getElementById('burger-btn');
+            var isOpen = navLinks.classList.toggle('open');
+            burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            burgerBtn.textContent = isOpen ? '✕' : '☰';
+        }
+
+        function closeMenu() {
+            var navLinks = document.getElementById('nav-links');
+            var burgerBtn = document.getElementById('burger-btn');
+            if (navLinks.classList.contains('open')) {
+                navLinks.classList.remove('open');
+                burgerBtn.setAttribute('aria-expanded', 'false');
+                burgerBtn.textContent = '☰';
+            }
+        }
+
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', function (e) {
+            var navBar = document.querySelector('.nav-bar');
+            if (navBar && !navBar.contains(e.target)) {
+                closeMenu();
+            }
+        });
 
         // ===== НАВИГАЦИЯ МЕЖДУ СТРАНИЦАМИ =====
         function showPage(page) {
@@ -332,39 +535,60 @@
 
             document.getElementById('page-' + page).classList.add('active');
             document.getElementById('btn-' + page).classList.add('active');
+
+            closeMenu();
+            window.scrollTo(0, 0);
         }
 
         // ===== ОТРИСОВКА ССЫЛОК =====
         function renderLinks() {
-            const grid = document.getElementById('link-grid');
-            const counter = document.getElementById('link-counter');
+            var grid = document.getElementById('link-grid');
+            var counter = document.getElementById('link-counter');
 
             grid.innerHTML = '';
-            counter.textContent = `[Всего: ${links.length}]`;
+            counter.textContent = '[Всего: ' + links.length + ']';
 
-            links.forEach(link => {
-                const card = document.createElement('div');
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i];
+                var card = document.createElement('div');
                 card.className = 'link-card';
-                card.innerHTML = `
-                    <a href="${link.url}" target="_blank" rel="noreferrer">👉 ${link.title}</a>
-                    <span class="link-desc">${link.desc}</span>
-                `;
+
+                var a = document.createElement('a');
+                a.href = link.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = '👉 ' + link.title;
+
+                var desc = document.createElement('span');
+                desc.className = 'link-desc';
+                desc.textContent = link.desc;
+
+                card.appendChild(a);
+                card.appendChild(desc);
                 grid.appendChild(card);
-            });
+            }
         }
 
         // ===== КНОПКА ОБНОВЛЕНИЯ =====
-        const refreshBtn = document.getElementById('refresh-btn');
-        let isRefreshing = false;
+        var refreshBtn = document.getElementById('refresh-btn');
+        var isRefreshing = false;
 
-        refreshBtn.addEventListener('click', () => {
+        refreshBtn.addEventListener('click', function () {
             if (isRefreshing) return;
             isRefreshing = true;
             refreshBtn.textContent = '⏳ Загрузка...';
             refreshBtn.disabled = true;
 
-            setTimeout(() => {
-                links = [...links].sort(() => Math.random() - 0.5);
+            setTimeout(function () {
+                // Перемешивание (Fisher-Yates)
+                var arr = links.slice();
+                for (var i = arr.length - 1; i > 0; i--) {
+                    var j = Math.floor(Math.random() * (i + 1));
+                    var tmp = arr[i];
+                    arr[i] = arr[j];
+                    arr[j] = tmp;
+                }
+                links = arr;
                 renderLinks();
                 refreshBtn.textContent = '🔄 Обновить список';
                 refreshBtn.disabled = false;
