@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     <style>
-        /* ===== СБРОС И ПЕРЕМЕННЫЕ ===== */
         :root {
             --retro-bg: #c0c0c0;
             --retro-dark: #808080;
@@ -22,9 +21,7 @@
             --font-size-base: 20px;
         }
 
-        *,
-        *::before,
-        *::after {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -50,8 +47,6 @@
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
-            -webkit-font-smoothing: none;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         a {
@@ -72,7 +67,6 @@
             cursor: pointer;
         }
 
-        /* ===== РЕТРО-ОКНА ===== */
         .retro-window {
             background-color: var(--retro-panel);
             border-top: 2px solid var(--retro-light);
@@ -99,7 +93,6 @@
             padding: 10px;
         }
 
-        /* ===== КНОПКИ ===== */
         .retro-btn {
             background-color: var(--retro-panel);
             border-top: 2px solid var(--retro-light);
@@ -117,7 +110,7 @@
             color: black;
             transition: all 0.1s;
             text-decoration: none;
-            min-height: 44px; /* WCAG: минимальный размер тач-цели */
+            min-height: 44px;
             user-select: none;
             -webkit-user-select: none;
         }
@@ -144,9 +137,11 @@
             outline-offset: 2px;
         }
 
+        /* ===== ССЫЛКА SECRET.EXE - ВСЕГДА ВИДНА ===== */
         .secret-btn {
             color: var(--retro-danger);
             border-color: var(--retro-danger);
+            margin-left: auto;
         }
 
         .refresh-btn {
@@ -159,7 +154,6 @@
             opacity: 0.7;
         }
 
-        /* ===== КОНТЕЙНЕР ===== */
         .container {
             max-width: 800px;
             margin: 0 auto;
@@ -181,19 +175,18 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            align-items: center;
+            flex: 1;
         }
 
-        /* Бургер-кнопка (скрыта на десктопе) */
         .burger-btn {
             display: none;
             font-size: 26px;
             padding: 4px 12px;
             min-height: 44px;
             min-width: 44px;
-            margin-left: auto;
         }
 
-        /* ===== СКРОЛЛ ===== */
         .scroll-container {
             max-height: 400px;
             overflow-y: auto;
@@ -221,7 +214,6 @@
             border-bottom: 2px solid var(--retro-dark);
         }
 
-        /* ===== СЕТКА ССЫЛОК ===== */
         .link-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -237,7 +229,6 @@
             justify-content: space-between;
             word-wrap: break-word;
             overflow-wrap: break-word;
-            hyphens: auto;
         }
 
         .link-card a {
@@ -251,21 +242,18 @@
             color: #333;
         }
 
-        /* ===== ИНФО-БЛОК ===== */
         .info-box {
             margin-top: 20px;
             border: 1px dashed #000;
             padding: 10px;
         }
 
-        /* ===== ФУТЕР ===== */
         .footer {
             text-align: center;
             margin-top: 20px;
             font-size: 16px;
         }
 
-        /* ===== СТРАНИЦЫ ===== */
         .page {
             display: none;
         }
@@ -274,9 +262,7 @@
             display: block;
         }
 
-        /* ===== АДАПТИВНОСТЬ ===== */
-
-        /* Планшеты */
+        /* ===== ПЛАНШЕТЫ ===== */
         @media (max-width: 900px) {
             .container {
                 max-width: 100%;
@@ -287,7 +273,7 @@
             }
         }
 
-        /* Мобильные */
+        /* ===== МОБИЛЬНЫЕ ===== */
         @media (max-width: 600px) {
             body {
                 font-size: 18px;
@@ -300,19 +286,20 @@
                 padding-right: max(10px, env(safe-area-inset-right));
             }
 
-            /* Бургер-меню на мобильных */
             .burger-btn {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
             }
 
+            /* Скрываем только навигационные кнопки, но НЕ SECRET.EXE */
             .nav-links {
                 display: none;
                 width: 100%;
                 flex-direction: column;
                 margin-top: 10px;
                 gap: 8px;
+                order: 3;
             }
 
             .nav-links.open {
@@ -322,6 +309,20 @@
             .nav-links .retro-btn {
                 width: 100%;
                 justify-content: flex-start;
+            }
+
+            /* SECRET.EXE остаётся видимой и идёт перед бургером */
+            .secret-btn {
+                margin-left: auto;
+                order: 2;
+            }
+
+            .burger-btn {
+                order: 1;
+            }
+
+            .nav-bar {
+                flex-wrap: wrap;
             }
 
             .link-grid {
@@ -356,20 +357,12 @@
             }
         }
 
-        /* Очень маленькие экраны */
         @media (max-width: 360px) {
-            body {
-                font-size: 16px;
-            }
-            .link-card a {
-                font-size: 18px;
-            }
-            .retro-window-header {
-                font-size: 14px;
-            }
+            body { font-size: 16px; }
+            .link-card a { font-size: 18px; }
+            .retro-window-header { font-size: 14px; }
         }
 
-        /* Ландшафт на мобильных */
         @media (max-height: 500px) and (orientation: landscape) {
             .scroll-container {
                 max-height: 50vh;
@@ -377,21 +370,14 @@
             }
         }
 
-        /* Для устройств с наведением (мышь) */
         @media (hover: hover) {
-            .retro-btn:hover {
-                background-color: #e8e8e8;
-            }
+            .retro-btn:hover { background-color: #e8e8e8; }
         }
 
-        /* Для тач-устройств */
         @media (hover: none) {
-            .retro-btn:hover {
-                background-color: var(--retro-panel);
-            }
+            .retro-btn:hover { background-color: var(--retro-panel); }
         }
 
-        /* Уважение к настройкам пользователя */
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation: none !important;
@@ -410,19 +396,24 @@
             </div>
             <div class="retro-window-content">
                 <div class="nav-bar">
+                    <!-- Бургер (только на мобильных) -->
                     <button class="retro-btn burger-btn" id="burger-btn"
                             aria-label="Открыть меню" aria-expanded="false"
                             aria-controls="nav-links" onclick="toggleMenu()">
                         ☰
                     </button>
+
+                    <!-- SECRET.EXE - всегда видна -->
+                    <a href="https://rutube.ru/video/49c3cc1e8cccdb1a0a471d29e5e6a7c2/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="retro-btn secret-btn" title="Секретный файл">
+                       ⚠️ SECRET.EXE
+                    </a>
+
+                    <!-- Основные ссылки (скрываются в бургер на мобильных) -->
                     <div class="nav-links" id="nav-links">
                         <button class="retro-btn active" id="btn-home" onclick="showPage('home')">🏠 Главная</button>
                         <button class="retro-btn" id="btn-about" onclick="showPage('about')">ℹ️ О проекте</button>
-                        <a href="https://rutube.ru/video/49c3cc1e8cccdb1a0a471d29e5e6a7c2/"
-                           target="_blank" rel="noopener noreferrer"
-                           class="retro-btn secret-btn" title="Секретный файл">
-                           ⚠️ SECRET.EXE
-                        </a>
                     </div>
                 </div>
             </div>
@@ -470,12 +461,10 @@
             </div>
         </div>
 
-        <!-- Футер -->
         <div class="footer">© 1995-2026 Retro Digest. Все права защищены.</div>
     </div>
 
     <script>
-        // ===== СПИСОК ССЫЛОК =====
         var initialLinks = [
             { id: 1, title: 'Web Design Museum', desc: 'Архив старых сайтов', url: 'https://www.webdesignmuseum.org/' },
             { id: 2, title: 'CSS Zen Garden', desc: 'Вдохновение верстки', url: 'http://www.csszengarden.com/' },
@@ -499,7 +488,6 @@
 
         var links = initialLinks.slice();
 
-        // ===== БУРГЕР-МЕНЮ =====
         function toggleMenu() {
             var navLinks = document.getElementById('nav-links');
             var burgerBtn = document.getElementById('burger-btn');
@@ -518,7 +506,6 @@
             }
         }
 
-        // Закрытие меню при клике вне его
         document.addEventListener('click', function (e) {
             var navBar = document.querySelector('.nav-bar');
             if (navBar && !navBar.contains(e.target)) {
@@ -526,7 +513,6 @@
             }
         });
 
-        // ===== НАВИГАЦИЯ МЕЖДУ СТРАНИЦАМИ =====
         function showPage(page) {
             document.getElementById('page-home').classList.remove('active');
             document.getElementById('page-about').classList.remove('active');
@@ -540,7 +526,6 @@
             window.scrollTo(0, 0);
         }
 
-        // ===== ОТРИСОВКА ССЫЛОК =====
         function renderLinks() {
             var grid = document.getElementById('link-grid');
             var counter = document.getElementById('link-counter');
@@ -569,7 +554,6 @@
             }
         }
 
-        // ===== КНОПКА ОБНОВЛЕНИЯ =====
         var refreshBtn = document.getElementById('refresh-btn');
         var isRefreshing = false;
 
@@ -580,7 +564,6 @@
             refreshBtn.disabled = true;
 
             setTimeout(function () {
-                // Перемешивание (Fisher-Yates)
                 var arr = links.slice();
                 for (var i = arr.length - 1; i > 0; i--) {
                     var j = Math.floor(Math.random() * (i + 1));
@@ -596,7 +579,6 @@
             }, 800);
         });
 
-        // ===== ИНИЦИАЛИЗАЦИЯ =====
         renderLinks();
     </script>
 </body>
